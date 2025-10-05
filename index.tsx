@@ -6,11 +6,12 @@
 
 import { Devs } from "@utils/constants";
 import definePlugin from "@utils/types";
-import { findByPropsLazy } from "@webpack";
-import { FluxDispatcher, GuildStore, ChannelStore, RoleStore, UserStore, GuildMemberStore } from "@webpack/common";
+import { findByPropsLazy, findStoreLazy } from "@webpack";
+import { FluxDispatcher, GuildStore, ChannelStore, UserStore, GuildMemberStore } from "@webpack/common";
 
 const GuildActions = findByPropsLazy("createGuild");
 const PermissionStore = findByPropsLazy("can", "canEveryone");
+const RoleStore = findStoreLazy("getRoles", "getAllRoles");
 
 export default definePlugin({
     name: "ServerCloner",
